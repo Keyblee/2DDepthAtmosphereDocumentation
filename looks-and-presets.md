@@ -39,6 +39,7 @@ can start from the same look and drift apart.
 
 ```csharp
 using SebastianEscobar.DepthAtmosphere2D;
+using UnityEngine;
 
 public class CaveEntrance : MonoBehaviour
 {
@@ -46,7 +47,8 @@ public class CaveEntrance : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        DepthCamera2D.Active.ApplyLook(caveLook);
+        if (DepthCamera2D.Active != null)
+            DepthCamera2D.Active.ApplyLook(caveLook);
     }
 }
 ```

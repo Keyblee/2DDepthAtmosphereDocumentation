@@ -62,7 +62,7 @@ front of the layers deeper than them. Create them with
 | Spread | Width of the whole group of rays in world units, centred on this object. |
 | Length | How far the rays reach from this object, in world units. |
 | Intensity | How bright the rays are. |
-| Flicker | How much each ray dims and brightens over time. 0 keeps them still (and costs no CPU per frame). |
+| Flicker | How much each ray dims and brightens over time. 0 keeps them still (and uploads nothing per frame). |
 | Tint | Colour of the rays, multiplied by the haze colour when Use Haze Color is on. |
 | Use Haze Color | Colour the rays with the Depth Camera's haze colour (multiplied by Tint). |
 | Auto Sort | Draw just in front of the layers deeper than Depth. Turn it off to use the sorting layer and order below. |

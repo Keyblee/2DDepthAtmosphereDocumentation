@@ -22,7 +22,8 @@ Depth is per layer, not per pixel: a layer is one flat card at one distance.
 Put it on the root of a background or foreground group (**Add Component > Depth & Atmosphere 2D > Depth Layer
 2D**, or **GameObject > 2D Object > Depth & Atmosphere > Depth Layer**). It covers every Sprite Renderer and
 Tilemap Renderer under it, except those under a nested Depth Layer 2D, which keeps its own depth. Use a nested
-one for a single object at another distance: a bush right in front of the lens, a far bird.
+one for a single object at another distance: a bush right in front of the lens, a far bird. Other renderers
+under it (Sprite Shapes, particles, meshes) move with its parallax but get no blur or haze.
 
 | Field | What it does |
 |---|---|

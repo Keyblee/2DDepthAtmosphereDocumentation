@@ -16,15 +16,16 @@ camera stood still and the demo panel was hidden.
 | Technical | 5.9 | 6.0 (+0.1) | 5.7 (−0.3) | 7.0 (+1.0) | 6.9 (+1.0) | 5.6 (−0.3) | 6.7 (+0.7) |
 
 "+ extras" adds a fog band, light rays and the vignette on top of the scene's own. Differences of about ±0.5 ms
-are measurement noise (a negative number means the same as zero). Every mode kept 120 fps except Quality in the
-Cartoon scene (106 fps).
+are measurement noise (a negative number means the same as zero). Every mode ran at 118 to 120 fps except Quality in
+the Cartoon scene (106 fps).
 
 ## What makes it grow
 
-- **UltraFast**: almost nothing; one blurred texture read per sprite pixel instead of one plain read.
+- **UltraFast**: almost nothing; one blurred texture read per sprite pixel instead of one plain read (four on
+  layers with a blur of 3 or more, usually the foreground).
 - **Fast**: nine reads per blurred sprite pixel, so it grows with the area of blurred sprites on screen and their
   overdraw (blurred layers stacked on top of each other).
-- **Balanced**: one extra camera per band (up to 4) plus one full-screen composite each; blurred bands render at
+- **Balanced**: one extra camera per band (usually 1 to 4) plus one full-screen composite each; blurred bands render at
   1/2 or 1/4 resolution, which keeps them cheap.
 - **Quality**: one extra full-resolution camera and composite per layer. Ten layers are ten extra screens.
 - **Layers drawn by a camera in UltraFast and Fast** (own materials, atlases, tilemaps, no mipmaps, Force
@@ -39,7 +40,7 @@ pixels, and a level from LOWEST to VERY HIGH.
 
 - No scene searches per frame: layers register themselves and cache their renderers when the hierarchy changes.
 - With parallax off and nothing changing, the effect only updates a few shader values per frame.
-- Light rays with **Flicker** at 0 cost no CPU per frame.
+- Light rays with **Flicker** at 0 upload nothing per frame; they only follow the camera.
 - Balanced and Quality hide and show renderers around each extra camera's render: a small cost per band.
 
 ## Keeping it light

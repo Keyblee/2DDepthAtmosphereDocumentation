@@ -69,7 +69,8 @@ to blur smoothly. See [Pixel art](pixel-art.md).
 ## Balanced or Quality draw nothing
 
 They borrow one **unnamed Unity layer** for a moment while each extra camera draws. If all 32 Unity layers have
-names, the Console says so: free one layer (clear its name in Tags and Layers) or use UltraFast or Fast.
+names, the Console says so: free one layer (clear its name in Tags and Layers). UltraFast and Fast need it too
+for layers drawn by a camera (own materials, atlases, tilemaps, no mipmaps, Force Camera Path).
 
 ## My scene shows as changed
 

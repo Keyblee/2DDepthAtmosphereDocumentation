@@ -4,6 +4,7 @@ Everything is in the `SebastianEscobar.DepthAtmosphere2D` namespace.
 
 ```csharp
 using SebastianEscobar.DepthAtmosphere2D;
+using UnityEngine;
 
 // Change the look in a cave, and fade the haze in.
 DepthCamera2D depth = DepthCamera2D.Active;

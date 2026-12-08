@@ -42,5 +42,5 @@ an orthographic parallax. Your art, sprites, 2D lights and materials stay as the
 
 ## Requirements
 
-Unity 6 (6000.0) with URP 17 and the 2D Renderer, and an orthographic camera. Runs on GLES 3.0, Metal, Vulkan,
-DirectX 11/12 and WebGL 2. Unity 2022.3 (URP 14) is coming in an update.
+Unity 6 (6000.0) with URP 17 and the 2D Renderer, and an orthographic camera. Tested on DirectX 11, Vulkan,
+GLES 3.0 and WebGL 2; it only uses features that Metal and DirectX 12 support too. Unity 2022.3 (URP 14) is coming in an update.
