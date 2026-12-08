@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" type="button" aria-label="Open the menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Depth &amp; Atmosphere 2D</span>
+    </a>
+    <nav class="toplinks" aria-label="Main">
+      <a href="{{ '/getting-started.html' | relative_url }}">Getting Started</a>
+      <a href="{{ '/troubleshooting.html' | relative_url }}">Troubleshooting</a>
+      <a class="demo-button" href="{{ '/demo/' | relative_url }}">
+        <span class="play" aria-hidden="true"></span>Try the web demo
+      </a>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav id="site-nav" aria-label="Documentation">
+        <p class="nav-group">Start here</p>
+        <a href="{{ '/' | relative_url }}">Overview</a>
+        <a href="{{ '/getting-started.html' | relative_url }}">Getting Started</a>
+        <a href="{{ '/demo-scenes.html' | relative_url }}">Demo Scenes</a>
+
+        <p class="nav-group"><span class="dot dot-depth"></span>Depth</p>
+        <a href="{{ '/layers-and-depth.html' | relative_url }}">Layers and Depth</a>
+        <a href="{{ '/quality-modes.html' | relative_url }}">Quality Modes</a>
+        <a href="{{ '/parallax-and-loop.html' | relative_url }}">Parallax and Loop</a>
+
+        <p class="nav-group"><span class="dot dot-air"></span>Atmosphere</p>
+        <a href="{{ '/atmosphere-and-extras.html' | relative_url }}">Atmosphere and Extras</a>
+        <a href="{{ '/pixel-art.html' | relative_url }}">Pixel Art</a>
+
+        <p class="nav-group"><span class="dot dot-look"></span>Looks</p>
+        <a href="{{ '/looks-and-presets.html' | relative_url }}">Looks and Presets</a>
+        <a href="{{ '/custom-shaders.html' | relative_url }}">Custom Shaders</a>
+
+        <p class="nav-group">Reference</p>
+        <a href="{{ '/scripting-api.html' | relative_url }}">Scripting API</a>
+        <a href="{{ '/performance.html' | relative_url }}">Performance</a>
+        <a href="{{ '/troubleshooting.html' | relative_url }}">Troubleshooting</a>
+        <a href="{{ '/changelog.html' | relative_url }}">Changelog</a>
+      </nav>
+      <a class="sidebar-demo" href="{{ '/demo/' | relative_url }}">
+        <span class="play" aria-hidden="true"></span>
+        <span><strong>Web demo</strong><br>Switch scenes, looks and qualities, live.</span>
+      </a>
+    </aside>
+
+    <main class="content">
+      {% if page.url == "/" or page.url == "/index.html" %}
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Unity · URP 2D · Depth of Field, Haze, Parallax</p>
+          <h1 class="hero-title">Real depth for layered 2D scenes, from one camera component.</h1>
+          <p class="hero-lead">Far layers blur and fade into the sky, near layers blur and darken into silhouettes, and everything moves with an orthographic parallax. Your sprites, lights and materials stay as they are. Pixel art included.</p>
+          <div class="hero-actions">
+            <a class="demo-button big" href="{{ '/demo/' | relative_url }}"><span class="play" aria-hidden="true"></span>Try the web demo</a>
+            <a class="ghost-button" href="{{ '/getting-started.html' | relative_url }}">Get started</a>
+          </div>
+        </div>
+        <div class="scene-cards">
+          <a class="scene-card" href="{{ '/layers-and-depth.html' | relative_url }}"><img src="{{ '/Images/hero.png' | relative_url }}" alt=""><span>Depth</span></a>
+          <a class="scene-card" href="{{ '/atmosphere-and-extras.html' | relative_url }}"><img src="{{ '/Images/extras.png' | relative_url }}" alt=""><span>Atmosphere</span></a>
+          <a class="scene-card" href="{{ '/pixel-art.html' | relative_url }}"><img src="{{ '/Images/before-after-pixel-art.png' | relative_url }}" alt=""><span>Pixel Art</span></a>
+          <a class="scene-card" href="{{ '/looks-and-presets.html' | relative_url }}"><img src="{{ '/Images/looks.png' | relative_url }}" alt=""><span>Looks</span></a>
+        </div>
+      </section>
+      {% endif %}
+
+      <div class="page">
+        <article class="markdown">
+          {{ content }}
+        </article>
+        <aside class="toc" id="toc" aria-label="On this page"></aside>
+      </div>
+
+      <nav class="pager" id="pager" aria-label="Previous and next page"></nav>
+
+      <footer class="footer">
+        Depth &amp; Atmosphere 2D · Sebastian Escobar ·
+        <a href="{{ '/demo/' | relative_url }}">Web demo</a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

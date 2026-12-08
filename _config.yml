@@ -1,0 +1,16 @@
+title: Depth & Atmosphere 2D
+description: "Depth of field, atmospheric haze, low mist and orthographic parallax for layered 2D scenes in Unity (URP 2D)."
+exclude: ["*.meta", "README.md"]
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
