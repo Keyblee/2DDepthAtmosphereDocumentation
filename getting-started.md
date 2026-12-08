@@ -1,13 +1,15 @@
 # Getting started
 
-Three steps: the camera, the layers, a look. Your scene needs URP with the 2D Renderer and an orthographic
-camera. Your art can stay exactly where it is, all at Z = 0.
+Three steps: the camera, the layers, a look. Your scene needs URP with the 2D Renderer and an orthographic or a
+perspective camera ([Perspective cameras](perspective-cameras.md)). Your art can stay exactly where it is, all at
+Z = 0 (with a perspective camera and art at Z = 0, set the camera's **Depth Source** to **Manual** so the depths
+below apply).
 
 ## 1. Add the Depth Camera 2D
 
 Select your main camera and choose **GameObject > 2D Object > Depth & Atmosphere > Camera**, or add the
-component with **Add Component > Depth & Atmosphere 2D > Depth Camera 2D**. The menu turns the camera
-orthographic if it is not.
+component with **Add Component > Depth & Atmosphere 2D > Depth Camera 2D**. The menu leaves the camera's
+projection as it is.
 
 Only this camera shows the effect. The Scene view and other cameras keep showing your art untouched, so you
 can always compare.

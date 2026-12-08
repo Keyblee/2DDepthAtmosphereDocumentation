@@ -2,8 +2,8 @@
 
 ## Nothing changes
 
-- The camera must be **orthographic**: with a perspective camera the effect turns itself off and the inspector
-  says so.
+- With a **perspective** camera and Depth Source From Z, a layer's depth comes from its Z: a layer at Focus Z is
+  in focus and drawn as it is. See [Perspective cameras](perspective-cameras.md).
 - Check that your art is under a **Depth Layer 2D** with a depth other than 0. Art in focus is drawn as it is.
 - Look in the **Game view**: the Scene view always shows your art untouched (only the parallax shows there).
 - Only one Depth Camera 2D works at a time; a second one stays idle until the first is turned off (it says so in

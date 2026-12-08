@@ -1,6 +1,7 @@
 # Parallax and Loop
 
-The parallax works with an orthographic camera and your art all at the same Z. Each layer follows the camera
+The parallax works with your art all at the same Z, with an orthographic camera or a perspective one with Depth
+Source Manual (with From Z the perspective itself makes it: see [Perspective cameras](perspective-cameras.md)). Each layer follows the camera
 by its depth: the horizon almost stays on screen, the focus does not move at all, and layers in front slide the
 other way.
 
@@ -46,7 +47,7 @@ The copies are temporary, never saved, and follow the layer's look in every qual
 ## With your own parallax or Cinemachine
 
 - **Cinemachine or a camera follow script**: works as it is. The Depth Camera 2D runs after them each frame
-  (late in LateUpdate), so the parallax always uses the camera's final position.
+  (late in LateUpdate), so the parallax always uses the camera's final position. Tested with Cinemachine 3.
 - **Your own parallax script**: turn off **Parallax** in the look values. The depth effect keeps blurring and
   hazing your layers wherever your script puts them, and nothing of ours moves them. If both move the same
   layer, the layer's inspector warns you and the camera offers **Turn off our Parallax**.

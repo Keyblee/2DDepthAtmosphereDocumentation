@@ -1,10 +1,10 @@
 # Demo scenes
 
-Four scenes in `Demo/Scenes/`, each with a live panel to switch every effect, quality and look, and a before/after
+Five scenes in `Demo/Scenes/`, each with a live panel to switch every effect, quality and look, and a before/after
 split. Open one and press Play. The camera pans on its own; **A/D**, the arrow keys or a gamepad stick take
 over, and the auto pan resumes a moment after you let go.
 
-To move between scenes from the panel's **Scene** list, add the four scenes to **File > Build Profiles** (the
+To move between scenes from the panel's **Scene** list, add the five scenes to **File > Build Profiles** (the
 scene list). The panel also works without it, in the scene you opened.
 
 | Scene | Art | Starts with |
@@ -12,6 +12,7 @@ scene list). The panel also works without it, in the scene you opened.
 | DepthPainted | A painted forest: hills, trees, rocks and grass in front. | Forest look, Fast. |
 | DepthPixelArt | A pixel art cave with a Pixel Perfect Camera. | PixelHazeOnly look, Fast. |
 | DepthCartoon | A cartoon cave with lava and crystals. | Night look, Fast. |
+| DepthPerspective | The painted forest pushed back in Z, seen by a perspective camera that takes each depth from Z. | Forest look, Fast. |
 | DepthTechnical | Rulers, shapes and labels at depths 1, 0.75, 0.5, 0.25, 0 and in front: shows exactly what each value does. | MorningMist look, Fast. |
 
 ![The cartoon demo: left untouched, right with the Night look](Images/before-after-cartoon.png)

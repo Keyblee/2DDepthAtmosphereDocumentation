@@ -17,7 +17,7 @@ layers or renderers is picked up on its own too; call `Rebuild()` only to force 
 
 ## DepthCamera2D
 
-The component on the main orthographic camera. Only one is active at a time.
+The component on the main camera, orthographic or perspective. Only one is active at a time.
 
 | Member | What it is |
 |---|---|
@@ -27,6 +27,13 @@ The component on the main orthographic camera. Only one is active at a time.
 | `DepthAtmosphereSettings Settings` | The camera's own copy of every value. Change them freely at runtime. |
 | `Vector3 Anchor` | The camera position at which every layer sits where it was placed (the Parallax Anchor). |
 | `float ComparisonSplit` | Before/after comparison: left of this point (0 to 1 across the screen) the camera shows the original art; -1 turns it off. While it is on, Balanced bands render at full resolution. |
+| `DepthSource DepthSource` | Perspective cameras: `FromZ` gives each layer its depth from its Z; `Manual` uses each layer's `Depth`. |
+| `DepthDrawOrder DrawOrder` | Perspective cameras: `ByZWhenTied` draws the farther layer first when sorting values tie; `BySortingValues` uses sorting values only. |
+| `float FocusZ` | Perspective with From Z: the Z of the gameplay plane (depth 0). |
+| `bool AutoHorizon` | Perspective with From Z: the horizon (depth 1) is the farthest layer's Z. |
+| `float HorizonZ` | Perspective with From Z: the horizon Z when `AutoHorizon` is off. |
+| `bool IsPerspective` | The camera is a perspective camera. |
+| `float HorizonInUse` | The horizon Z From Z uses this frame. |
 | `void ApplyLook(DepthLook2D look)` | Copies a look's values into `Settings`, except the parallax values, which belong to the scene. |
 | `void Rebuild()` | Drops every temporary change and builds the layers' materials or cameras again, now. |
 
@@ -37,6 +44,7 @@ Gives an object and its children a depth.
 | Member | What it is |
 |---|---|
 | `float Depth` | -1 in front of the lens, 0 in focus, 1 at the horizon. |
+| `float EffectiveDepth` | The depth the effect uses: `Depth`, or the depth from the layer's Z with a perspective camera set to From Z. Never saved. |
 | `bool Loop` | Repeat the layer sideways without end. |
 | `float LoopWidth` | Width of one repeat in world units; 0 uses the layer's sprites' width. |
 | `bool ForceCameraPath` | Always draw the layer through an extra camera, even in UltraFast and Fast. |
@@ -98,6 +106,14 @@ Shafts of light at a depth. Fields as in [Atmosphere and extras](atmosphere-and-
 ## DepthQuality
 
 `UltraFast`, `Fast`, `Balanced`, `Quality`. See [Quality modes](quality-modes.md).
+
+## DepthSource
+
+`FromZ`, `Manual`: where a perspective camera takes each layer's depth from.
+
+## DepthDrawOrder
+
+`ByZWhenTied`, `BySortingValues`: how a perspective camera orders layers whose sorting values tie.
 
 ## DepthMath
 

@@ -2,6 +2,8 @@
 
 Pixel art keeps its pixels. Turn on **Pixel Art** in the look values (the PixelDusk and PixelHazeOnly looks
 already do), or add a **Pixel Perfect Camera** to the main camera: while it is active, pixel art is always on.
+Pixel art needs an orthographic camera: with a perspective one it is off (see
+[Perspective cameras](perspective-cameras.md)).
 
 ![The pixel art demo: left untouched, right with PixelHazeOnly](Images/before-after-pixel-art.png)
 
